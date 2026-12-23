@@ -1,0 +1,33 @@
+table escenarios
+	lineageTag: 1eb6478d-f1dc-47be-a0f7-07724654adb0
+
+	column escenario
+		dataType: string
+		lineageTag: 0ad2de7e-17ea-4eb9-bde5-07441c7be7f7
+		summarizeBy: none
+		sourceColumn: escenario
+
+	column descripcion
+		dataType: string
+		lineageTag: f3280a9a-375f-4280-8f56-e59acc50813a
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column impacto_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: a655f336-c8b5-4681-9a41-ddd969b221ac
+		summarizeBy: none
+		sourceColumn: impacto_usd
+
+	partition escenarios = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\escenarios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"escenario", type text}, {"descripcion", type text}, {"impacto_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

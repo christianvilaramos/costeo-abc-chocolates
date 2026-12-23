@@ -1,0 +1,92 @@
+table fact_ventas
+	lineageTag: abc9b5a4-6290-4fbd-a4b0-e37982446373
+
+	column pedido
+		dataType: string
+		lineageTag: 7cb77b00-996a-45e1-b3c9-2c965ab35c29
+		summarizeBy: none
+		sourceColumn: pedido
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cfa400b1-c093-4d56-9d57-50a620401427
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cliente
+		dataType: string
+		isHidden
+		lineageTag: e04af7c1-0841-4e44-bd30-235056a0c4a1
+		summarizeBy: none
+		sourceColumn: cliente
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: 999a5c1d-9c6e-45ae-b64d-5bd0db182a1c
+		summarizeBy: none
+		sourceColumn: sku
+
+	column kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 140277a8-c423-4000-8d40-1b58484bc89e
+		summarizeBy: none
+		sourceColumn: kg
+
+	column venta_bruta_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 034639af-1d80-42a0-9fca-ea6b13e38a62
+		summarizeBy: none
+		sourceColumn: venta_bruta_usd
+
+	column descuento_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 325a4cfd-e273-47ec-8416-c50de189983b
+		summarizeBy: none
+		sourceColumn: descuento_usd
+
+	column venta_neta_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: dfd4206c-38fa-4741-889c-427ef552b097
+		summarizeBy: none
+		sourceColumn: venta_neta_usd
+
+	column costo_producto_trad_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: db46fa16-0bcc-4be5-84c3-d4ea375011b0
+		summarizeBy: none
+		sourceColumn: costo_producto_trad_usd
+
+	column costo_producto_abc_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 182c01c0-b590-40ac-890e-97deafe20549
+		summarizeBy: none
+		sourceColumn: costo_producto_abc_usd
+
+	column gasto_venta_trad_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 2d02a7a6-c4af-44f4-9a58-81b131dd9c64
+		summarizeBy: none
+		sourceColumn: gasto_venta_trad_usd
+
+	partition fact_ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_ventas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"pedido", type text}, {"fecha", type date}, {"cliente", type text}, {"sku", type text}, {"kg", type number}, {"venta_bruta_usd", type number}, {"descuento_usd", type number}, {"venta_neta_usd", type number}, {"costo_producto_trad_usd", type number}, {"costo_producto_abc_usd", type number}, {"gasto_venta_trad_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

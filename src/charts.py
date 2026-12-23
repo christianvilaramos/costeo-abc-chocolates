@@ -43,7 +43,7 @@ def margin_by_product(p):
     ax.axvline(0, color=LOSS, lw=1, ls="--")
     ax.set_yticks(list(y), [f"{r.producto}" for r in d.itertuples()], fontsize=9)
     ax.set_xlabel("Margen bruto sobre la venta neta (%)")
-    ax.set_title("El método actual esconde qué productos pierden dinero")
+    ax.set_title("Margen bruto por producto")
     ax.set_xlim(-22, 46)
     ax.legend(frameon=False, loc="upper left")
     ax.grid(axis="x", color="#eceef1", lw=0.8)
@@ -105,7 +105,7 @@ def scenario_waterfall(s, profit):
     ax.set_xticks(range(len(labels)), labels, fontsize=9)
     ax.set_ylim(0, run * 1.12)
     ax.set_ylabel("Miles de USD")
-    ax.set_title(f"Tres medidas suben la utilidad en {run / base - 1:.0%}")
+    ax.set_title("Impacto anual de los escenarios")
     save(fig, "04_escenarios.png")
 
 

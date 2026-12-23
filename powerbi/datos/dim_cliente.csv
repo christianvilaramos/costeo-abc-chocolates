@@ -1,17 +1,17 @@
-cliente,descripcion,canal,entregas_por_pedido,descuento,etiqueta
-IND-01,Fabricante de helados,Industrial,1,0.06,IND-01 · Fabricante de helados
-IND-02,Panificadora industrial,Industrial,1,0.05,IND-02 · Panificadora industrial
-IND-03,Fabricante de galletas,Industrial,1,0.07,IND-03 · Fabricante de galletas
-IND-04,Pastelería industrial,Industrial,1,0.03,IND-04 · Pastelería industrial
-EXP-01,Distribuidor en Chile,Exportación,1,0.05,EXP-01 · Distribuidor en Chile
-EXP-02,Importador en Estados Unidos,Exportación,1,0.05,EXP-02 · Importador en Estados Unidos
-SUP-01,Cadena de supermercados A,Supermercados,6,0.14,SUP-01 · Cadena de supermercados A
-SUP-02,Cadena de supermercados B,Supermercados,3,0.14,SUP-02 · Cadena de supermercados B
-SUP-03,Cadena de tiendas de conveniencia,Supermercados,6,0.12,SUP-03 · Cadena de tiendas de conveniencia
-ESP-01,Cafetería de especialidad,Tiendas especializadas,1,0.03,ESP-01 · Cafetería de especialidad
-ESP-02,Tienda gourmet Miraflores,Tiendas especializadas,1,0.02,ESP-02 · Tienda gourmet Miraflores
-ESP-03,Tienda de regalos corporativos,Tiendas especializadas,1,0.05,ESP-03 · Tienda de regalos corporativos
-ESP-04,Hotel cinco estrellas,Tiendas especializadas,1,0.0,ESP-04 · Hotel cinco estrellas
-ESP-05,Tienda de productos orgánicos,Tiendas especializadas,1,0.04,ESP-05 · Tienda de productos orgánicos
-ESP-06,Cadena de cafeterías,Tiendas especializadas,3,0.06,ESP-06 · Cadena de cafeterías
-ESP-07,Tienda en línea,Tiendas especializadas,1,0.05,ESP-07 · Tienda en línea
+cliente,descripcion,canal,entregas_por_pedido,descuento,etiqueta,ranking_abc
+IND-01,Fabricante de helados,Industrial,1,0.06,IND-01 · Fabricante de helados,2
+IND-02,Panificadora industrial,Industrial,1,0.05,IND-02 · Panificadora industrial,1
+IND-03,Fabricante de galletas,Industrial,1,0.07,IND-03 · Fabricante de galletas,3
+IND-04,Pastelería industrial,Industrial,1,0.03,IND-04 · Pastelería industrial,4
+EXP-01,Distribuidor en Chile,Exportación,1,0.05,EXP-01 · Distribuidor en Chile,6
+EXP-02,Importador en Estados Unidos,Exportación,1,0.05,EXP-02 · Importador en Estados Unidos,7
+SUP-01,Cadena de supermercados A,Supermercados,6,0.14,SUP-01 · Cadena de supermercados A,16
+SUP-02,Cadena de supermercados B,Supermercados,3,0.14,SUP-02 · Cadena de supermercados B,5
+SUP-03,Cadena de tiendas de conveniencia,Supermercados,6,0.12,SUP-03 · Cadena de tiendas de conveniencia,13
+ESP-01,Cafetería de especialidad,Tiendas especializadas,1,0.03,ESP-01 · Cafetería de especialidad,11
+ESP-02,Tienda gourmet Miraflores,Tiendas especializadas,1,0.02,ESP-02 · Tienda gourmet Miraflores,8
+ESP-03,Tienda de regalos corporativos,Tiendas especializadas,1,0.05,ESP-03 · Tienda de regalos corporativos,9
+ESP-04,Hotel cinco estrellas,Tiendas especializadas,1,0.0,ESP-04 · Hotel cinco estrellas,10
+ESP-05,Tienda de productos orgánicos,Tiendas especializadas,1,0.04,ESP-05 · Tienda de productos orgánicos,12
+ESP-06,Cadena de cafeterías,Tiendas especializadas,3,0.06,ESP-06 · Cadena de cafeterías,15
+ESP-07,Tienda en línea,Tiendas especializadas,1,0.05,ESP-07 · Tienda en línea,14

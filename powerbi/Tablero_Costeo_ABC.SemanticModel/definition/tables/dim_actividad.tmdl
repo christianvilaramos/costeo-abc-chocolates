@@ -1,0 +1,59 @@
+table dim_actividad
+	lineageTag: 9488c2c7-3a23-430b-ab5b-7e5d99c4f385
+
+	column actividad
+		dataType: string
+		lineageTag: 95a1b15a-a8d1-4e54-95a1-b73b6a21122c
+		summarizeBy: none
+		sourceColumn: actividad
+
+	column descripcion
+		dataType: string
+		lineageTag: 93d97c57-b181-4dd4-a7c0-4a2b04671a88
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column inductor
+		dataType: string
+		lineageTag: 2bac094a-b8f8-48b6-ab35-88d902052e8b
+		summarizeBy: none
+		sourceColumn: inductor
+
+	column nivel
+		dataType: string
+		lineageTag: b3c5c525-f4ea-49e5-9501-4074c5d5aaa4
+		summarizeBy: none
+		sourceColumn: nivel
+
+	column costo_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: ca7121f3-5e0f-46e8-adfb-d620ff0b0907
+		summarizeBy: none
+		sourceColumn: costo_usd
+
+	column volumen
+		dataType: double
+		formatString: #,0
+		lineageTag: 293cba47-3f23-4eff-9bb4-5596e2fa92d4
+		summarizeBy: none
+		sourceColumn: volumen
+
+	column tasa_usd
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: c448a329-41de-409a-8d18-c0534fba6793
+		summarizeBy: none
+		sourceColumn: tasa_usd
+
+	partition dim_actividad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\dim_actividad.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"actividad", type text}, {"descripcion", type text}, {"inductor", type text}, {"nivel", type text}, {"costo_usd", type number}, {"volumen", type number}, {"tasa_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

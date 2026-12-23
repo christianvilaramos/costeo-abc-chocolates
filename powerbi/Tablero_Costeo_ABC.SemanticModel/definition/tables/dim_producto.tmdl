@@ -1,0 +1,82 @@
+table dim_producto
+	lineageTag: 53f1645a-d737-4d08-9e47-20e6f4803746
+
+	column sku
+		dataType: string
+		lineageTag: b174345f-5cb7-4712-ac35-cbd21885a223
+		summarizeBy: none
+		sourceColumn: sku
+		sortByColumn: ranking_abc
+
+	column producto
+		dataType: string
+		lineageTag: 12c9ae21-e5ab-486d-977f-4031d1f31572
+		summarizeBy: none
+		sourceColumn: producto
+		sortByColumn: ranking_abc
+
+	column familia
+		dataType: string
+		lineageTag: 88a9e50d-fcb7-4d9a-a9a8-4c2294455936
+		summarizeBy: none
+		sourceColumn: familia
+
+	column precio_lista_usd_kg
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 6347b979-e2a0-4057-a631-5aec22d4a898
+		summarizeBy: none
+		sourceColumn: precio_lista_usd_kg
+
+	column lote_kg
+		dataType: int64
+		lineageTag: e8908130-ac77-4e21-9660-c0deed213ab2
+		summarizeBy: none
+		sourceColumn: lote_kg
+
+	column presentaciones
+		dataType: int64
+		lineageTag: d2d43c53-3ee1-4cd9-9a61-4f831bfbc38f
+		summarizeBy: none
+		sourceColumn: presentaciones
+
+	column costo_tradicional_usd_kg
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 47e4d2de-c44b-48b6-8565-100fd127a19c
+		summarizeBy: none
+		sourceColumn: costo_tradicional_usd_kg
+
+	column costo_abc_usd_kg
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 5a5c5c34-06bc-4685-9fa4-e265b50e750e
+		summarizeBy: none
+		sourceColumn: costo_abc_usd_kg
+
+	column ranking_abc
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 71515e25-acd8-489d-b6f3-a736a8700b9b
+		summarizeBy: none
+		sourceColumn: ranking_abc
+
+	column producto_corto
+		dataType: string
+		lineageTag: 20272439-670d-4505-bcbf-a75f3bb49412
+		summarizeBy: none
+		sourceColumn: producto_corto
+		sortByColumn: ranking_abc
+
+	partition dim_producto = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\dim_producto.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"sku", type text}, {"producto", type text}, {"familia", type text}, {"precio_lista_usd_kg", type number}, {"lote_kg", Int64.Type}, {"presentaciones", Int64.Type}, {"costo_tradicional_usd_kg", type number}, {"costo_abc_usd_kg", type number}, {"ranking_abc", type number}, {"producto_corto", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

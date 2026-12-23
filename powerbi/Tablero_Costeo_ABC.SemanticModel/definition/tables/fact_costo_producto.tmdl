@@ -1,0 +1,63 @@
+table fact_costo_producto
+	lineageTag: d207e503-44cc-4534-9cfd-51d7a7c577c3
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: b6c43029-1baa-4ab0-aa5f-d635ab21ec10
+		summarizeBy: none
+		sourceColumn: sku
+
+	column kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 59fa29ca-a49f-40aa-bdb8-2e1dd11c3d5c
+		summarizeBy: none
+		sourceColumn: kg
+
+	column venta_neta_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 17ba4d3e-18e2-47c7-8e86-998de34cc843
+		summarizeBy: none
+		sourceColumn: venta_neta_usd
+
+	column materiales_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 46e34501-0d06-4ab5-9896-feecf9efeecc
+		summarizeBy: none
+		sourceColumn: materiales_usd
+
+	column mod_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: a4ba8b83-8b8f-46ac-8c99-60efb8c450d1
+		summarizeBy: none
+		sourceColumn: mod_usd
+
+	column cif_tradicional_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 49e64654-e54e-4a4f-9870-381ec2187a93
+		summarizeBy: none
+		sourceColumn: cif_tradicional_usd
+
+	column cif_abc_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 17387ad9-7c1f-4221-ada0-e37593edb03f
+		summarizeBy: none
+		sourceColumn: cif_abc_usd
+
+	partition fact_costo_producto = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_costo_producto.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"sku", type text}, {"kg", type number}, {"venta_neta_usd", type number}, {"materiales_usd", type number}, {"mod_usd", type number}, {"cif_tradicional_usd", type number}, {"cif_abc_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

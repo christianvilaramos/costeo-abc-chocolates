@@ -1,0 +1,42 @@
+table fact_pedidos
+	lineageTag: 0f257435-7df4-4123-a3b5-08ff2b57cb41
+
+	column pedido
+		dataType: string
+		lineageTag: 0c46192c-2f3c-468c-bc42-d14987b2c5d6
+		summarizeBy: none
+		sourceColumn: pedido
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7249d8fb-87db-40e3-815a-107fb52ddc44
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cliente
+		dataType: string
+		isHidden
+		lineageTag: d94cc5f2-7e2f-41a2-a1c2-538dfb005413
+		summarizeBy: none
+		sourceColumn: cliente
+
+	column entregas
+		dataType: int64
+		lineageTag: a7a6c3ad-19a8-4052-82b3-e7e78cf9bbca
+		summarizeBy: none
+		sourceColumn: entregas
+
+	partition fact_pedidos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_pedidos.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"pedido", type text}, {"fecha", type date}, {"cliente", type text}, {"entregas", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

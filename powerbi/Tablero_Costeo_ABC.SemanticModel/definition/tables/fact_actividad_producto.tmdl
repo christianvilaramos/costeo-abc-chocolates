@@ -1,0 +1,49 @@
+table fact_actividad_producto
+	lineageTag: dffb6724-70a8-4404-89f5-e96c49c42f00
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: abb2ff11-7a28-40fb-af56-ad140b2153a0
+		summarizeBy: none
+		sourceColumn: sku
+
+	column actividad
+		dataType: string
+		isHidden
+		lineageTag: 4d396941-5f26-4592-9bb8-bcd8683f1d0f
+		summarizeBy: none
+		sourceColumn: actividad
+
+	column cantidad
+		dataType: double
+		formatString: #,0
+		lineageTag: 52822dd2-d1a9-4f9b-a504-74d0fc177bc2
+		summarizeBy: none
+		sourceColumn: cantidad
+
+	column tasa_usd
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 20cbaa13-fc0c-487a-a4fc-b3e5c8e4ff6b
+		summarizeBy: none
+		sourceColumn: tasa_usd
+
+	column costo_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: c9dea391-f14d-4a99-920d-689f3082c129
+		summarizeBy: none
+		sourceColumn: costo_usd
+
+	partition fact_actividad_producto = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_actividad_producto.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"sku", type text}, {"actividad", type text}, {"cantidad", type number}, {"tasa_usd", type number}, {"costo_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

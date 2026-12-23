@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Tablero_Costeo_ABC"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54d8345c-ac16-4a49-ae1f-cab0f8fe2093"
+  }
+}

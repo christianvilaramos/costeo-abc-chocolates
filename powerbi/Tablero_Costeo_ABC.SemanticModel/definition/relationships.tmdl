@@ -1,0 +1,35 @@
+relationship 0e0bb908-1244-4e33-b20d-7c9d36222f7d
+	fromColumn: fact_ventas.sku
+	toColumn: dim_producto.sku
+
+relationship c57c5988-9e2c-4b79-9c24-2c534f1fda97
+	fromColumn: fact_ventas.cliente
+	toColumn: dim_cliente.cliente
+
+relationship 09f42ff9-8c32-494e-895a-6eca1bb57b8e
+	fromColumn: fact_actividad_producto.sku
+	toColumn: dim_producto.sku
+
+relationship 73676de7-d638-4230-b77f-4bfd8936ca56
+	fromColumn: fact_actividad_producto.actividad
+	toColumn: dim_actividad.actividad
+
+relationship addb07cf-13d3-4516-839e-09164a1b5c20
+	fromColumn: fact_actividad_cliente.cliente
+	toColumn: dim_cliente.cliente
+
+relationship 0ceea088-1790-4fe7-a619-e4780a217fa0
+	fromColumn: fact_actividad_cliente.actividad
+	toColumn: dim_actividad.actividad
+
+relationship 61a10a89-4a82-4f60-adc9-47d5c9e15804
+	fromColumn: fact_costo_producto.sku
+	toColumn: dim_producto.sku
+
+relationship 52e7b42b-d350-4aa0-bec4-259c7a43f230
+	fromColumn: fact_pedidos.cliente
+	toColumn: dim_cliente.cliente
+
+relationship 8bfae1f0-afb2-4a15-a40f-de09c56bdd79
+	fromColumn: fact_cuenta_actividad.actividad
+	toColumn: dim_actividad.actividad

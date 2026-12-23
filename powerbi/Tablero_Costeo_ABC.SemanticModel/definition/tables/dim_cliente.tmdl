@@ -1,0 +1,60 @@
+table dim_cliente
+	lineageTag: 353ee983-4a5c-447f-8666-068fc0015882
+
+	column cliente
+		dataType: string
+		lineageTag: 9a0bdee8-fff6-4f1a-bd9e-76fe7dcd4c4d
+		summarizeBy: none
+		sourceColumn: cliente
+		sortByColumn: ranking_abc
+
+	column descripcion
+		dataType: string
+		lineageTag: 53f07f46-d96c-4184-83d9-2760ac18c2c0
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column canal
+		dataType: string
+		lineageTag: 64738086-5de0-4cfa-a917-629c57f89941
+		summarizeBy: none
+		sourceColumn: canal
+
+	column entregas_por_pedido
+		dataType: int64
+		lineageTag: 837ba464-d749-48c2-84fb-b3285b0fb9de
+		summarizeBy: none
+		sourceColumn: entregas_por_pedido
+
+	column descuento
+		dataType: double
+		formatString: 0%
+		lineageTag: c900b4b9-fd97-4470-8d43-588358e682f0
+		summarizeBy: none
+		sourceColumn: descuento
+
+	column etiqueta
+		dataType: string
+		lineageTag: 6253a12d-86c7-44d0-a0be-521694bd59ae
+		summarizeBy: none
+		sourceColumn: etiqueta
+		sortByColumn: ranking_abc
+
+	column ranking_abc
+		dataType: int64
+		isHidden
+		lineageTag: cf041492-079e-495f-8f5a-8c2e6bbbc3fc
+		summarizeBy: none
+		sourceColumn: ranking_abc
+
+	partition dim_cliente = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\dim_cliente.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"cliente", type text}, {"descripcion", type text}, {"canal", type text}, {"entregas_por_pedido", Int64.Type}, {"descuento", type number}, {"etiqueta", type text}, {"ranking_abc", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,256 @@
+table _Medidas
+	lineageTag: 420fa0dd-bb5a-4561-96d3-7499470c4f9b
+
+	measure 'Venta neta USD' = SUM ( fact_ventas[venta_neta_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Base
+		lineageTag: 1f2bf053-1abf-47bd-a72b-f8b25a85624a
+
+	measure 'Kg vendidos' = SUM ( fact_ventas[kg] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 48452bcd-e6ab-4e6a-af8a-0e898fae3b06
+
+	measure Pedidos = COUNTROWS ( fact_pedidos )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 5e39f356-6dd1-4137-9218-ce6b13e6b90b
+
+	measure Entregas = SUM ( fact_pedidos[entregas] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: d8422b8e-79bf-41b3-b46e-aeeeb5a0a827
+
+	measure 'Kg por pedido' = DIVIDE ( [Kg vendidos], [Pedidos] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: bd984444-be3b-499d-82fa-4ded5de8e130
+
+	measure 'Costo producto ABC USD' = SUM ( fact_ventas[costo_producto_abc_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Producto
+		lineageTag: 2b6a6058-e87f-48d4-9a58-8d62a2d3992c
+
+	measure 'Costo producto tradicional USD' = SUM ( fact_ventas[costo_producto_trad_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Producto
+		lineageTag: a921d885-696c-4613-8f8c-94227a5efbe0
+
+	measure 'Margen bruto ABC USD' = [Venta neta USD] - [Costo producto ABC USD]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Producto
+		lineageTag: dd4d6976-39dd-4849-b804-34dfe4db44ea
+
+	measure 'Margen bruto tradicional USD' = [Venta neta USD] - [Costo producto tradicional USD]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Producto
+		lineageTag: 0bfcac97-4990-4b44-b999-ae3fdff8178c
+
+	measure 'Margen bruto ABC %' = DIVIDE ( [Margen bruto ABC USD], [Venta neta USD] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Producto
+		lineageTag: b21963ed-2fc9-42ab-ba0b-15b962c995ce
+
+	measure 'Margen bruto tradicional %' = DIVIDE ( [Margen bruto tradicional USD], [Venta neta USD] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Producto
+		lineageTag: b1ec2ce9-ce34-4e8a-8170-64cac27ede03
+
+	measure 'Kg producidos' = SUM ( fact_costo_producto[kg] )
+		formatString: #,0
+		displayFolder: Producto
+		lineageTag: 5107808f-8e27-4f68-9c83-0f31bbd56024
+
+	measure 'Precio neto USD/kg' = DIVIDE ( SUM ( fact_costo_producto[venta_neta_usd] ), [Kg producidos] )
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Producto
+		lineageTag: dccd7b0c-79c2-4fd9-ae19-44496b877ca3
+
+	measure 'Costo ABC USD/kg' = DIVIDE ( SUM ( fact_costo_producto[materiales_usd] ) + SUM ( fact_costo_producto[mod_usd] ) + SUM ( fact_costo_producto[cif_abc_usd] ), [Kg producidos] )
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Producto
+		lineageTag: 7de826e4-f13a-46f5-aa69-ab2056d579c6
+
+	measure 'Costo tradicional USD/kg' = DIVIDE ( SUM ( fact_costo_producto[materiales_usd] ) + SUM ( fact_costo_producto[mod_usd] ) + SUM ( fact_costo_producto[cif_tradicional_usd] ), [Kg producidos] )
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Producto
+		lineageTag: 6895436a-5184-4d87-8365-b1cdf96091d4
+
+	measure 'Diferencia de costo ABC %' = IF ( HASONEVALUE ( dim_producto[sku] ), DIVIDE ( [Costo ABC USD/kg], [Costo tradicional USD/kg] ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: Producto
+		lineageTag: a765ee5e-bde2-4695-9d20-e4fd5a9f6379
+
+	measure 'Costo actividad producto USD' = SUM ( fact_actividad_producto[costo_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Actividades
+		lineageTag: 22bc9a70-8add-40c0-813f-7cdd306352e2
+
+	measure 'Costo actividad USD/kg' = DIVIDE ( [Costo actividad producto USD], [Kg producidos] )
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Actividades
+		lineageTag: b30caec1-ebed-4ef2-8021-84809888f3eb
+
+	measure 'Costo de servir ABC USD' = SUM ( fact_actividad_cliente[costo_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Cliente
+		lineageTag: c91732b7-7884-4f09-bcd8-1494fdb59130
+
+	measure 'Costo actividad USD' = [Costo actividad producto USD] + [Costo de servir ABC USD]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Actividades
+		lineageTag: 51848e7a-1681-4f6d-ab61-01bf1ab016fa
+
+	measure 'Gasto por cuenta USD' = SUM ( fact_cuenta_actividad[costo_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Actividades
+		lineageTag: cd3364c1-14e4-4a16-b3d7-0024745b385a
+
+	measure 'Gasto de venta tradicional USD' = SUM ( fact_ventas[gasto_venta_trad_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Cliente
+		lineageTag: b237f4ca-a040-4d08-99bf-cabbbb3d1240
+
+	measure 'Costo de servir %' = DIVIDE ( [Costo de servir ABC USD], [Venta neta USD] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Cliente
+		lineageTag: 08be704b-9829-4803-87a2-a61af83b6afa
+
+	measure 'Utilidad ABC USD' = [Margen bruto ABC USD] - [Costo de servir ABC USD]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Cliente
+		lineageTag: 8a6a24bd-1a0d-456f-bb06-49a9463dbcc4
+
+	measure 'Utilidad tradicional USD' = [Margen bruto tradicional USD] - [Gasto de venta tradicional USD]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Cliente
+		lineageTag: 4b40740b-593a-4779-b34c-3e2749ffadad
+
+	measure 'Margen operativo ABC %' = DIVIDE ( [Utilidad ABC USD], [Venta neta USD] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Cliente
+		lineageTag: d4f2d1dd-de5e-49ef-876e-8456621c04c9
+
+	measure 'Margen operativo tradicional %' = DIVIDE ( [Utilidad tradicional USD], [Venta neta USD] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Cliente
+		lineageTag: 67d2c546-0ffe-48ee-84e3-91025882ff7f
+
+	measure 'Ranking ABC' = IF ( HASONEVALUE ( dim_cliente[cliente] ), RANKX ( ALL ( dim_cliente ), [Utilidad ABC USD] ) )
+		formatString: 0
+		displayFolder: Cliente
+		lineageTag: 5024f65f-b01d-4f14-8fad-98ea37cf750d
+
+	measure 'Ranking tradicional' = IF ( HASONEVALUE ( dim_cliente[cliente] ), RANKX ( ALL ( dim_cliente ), [Utilidad tradicional USD] ) )
+		formatString: 0
+		displayFolder: Cliente
+		lineageTag: 1a1cb9ba-5def-4379-ac0a-16c3146384b7
+
+	measure 'Utilidad acumulada %' = VAR u = [Utilidad ABC USD] VAR total = CALCULATE ( [Utilidad ABC USD], ALL ( dim_cliente ) ) VAR acumulada = SUMX ( FILTER ( ALL ( dim_cliente ), [Utilidad ABC USD] >= u ), [Utilidad ABC USD] ) RETURN DIVIDE ( acumulada, total )
+		formatString: 0%
+		displayFolder: Cliente
+		lineageTag: c7bddf7b-de82-4dce-9584-e502d228638c
+
+	measure 'Productos con pérdida' = COUNTROWS ( FILTER ( VALUES ( dim_producto[sku] ), [Margen bruto ABC USD] < 0 ) ) + 0
+		formatString: 0
+		displayFolder: Resumen
+		lineageTag: 1187157a-91f9-4c03-8103-7513e5950eb1
+
+	measure 'Productos con pérdida tradicional' = COUNTROWS ( FILTER ( VALUES ( dim_producto[sku] ), [Margen bruto tradicional USD] < 0 ) ) + 0
+		formatString: 0
+		displayFolder: Resumen
+		lineageTag: 85b03a59-fc55-4c17-b9b6-bce4dd467f8c
+
+	measure 'Pérdida en productos USD' = SUMX ( FILTER ( VALUES ( dim_producto[sku] ), [Margen bruto ABC USD] < 0 ), [Margen bruto ABC USD] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Resumen
+		lineageTag: 334a26fc-2f31-46d1-b373-1ffc70bf582d
+
+	measure 'Clientes con pérdida' = COUNTROWS ( FILTER ( VALUES ( dim_cliente[cliente] ), [Utilidad ABC USD] < 0 ) ) + 0
+		formatString: 0
+		displayFolder: Resumen
+		lineageTag: 898547b3-8d5d-480e-a989-99c69e0203e5
+
+	measure 'Clientes con pérdida tradicional' = COUNTROWS ( FILTER ( VALUES ( dim_cliente[cliente] ), [Utilidad tradicional USD] < 0 ) ) + 0
+		formatString: 0
+		displayFolder: Resumen
+		lineageTag: f7286712-82ad-4885-bc54-a632f88b4985
+
+	measure 'Costo de la complejidad USD' = CALCULATE ( [Gasto por cuenta USD], fact_cuenta_actividad[actividad] IN { "CAM", "PLA", "CAL", "PRE", "PED", "DES" } )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Resumen
+		lineageTag: d9ecdcb9-7b79-4be4-aaa2-303f533356aa
+
+	measure 'Gastos indirectos USD' = SUM ( fact_cuenta_actividad[costo_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Resumen
+		lineageTag: 5ca09bc4-434f-4c54-a255-ba696b473acd
+
+	measure 'Impacto escenarios USD' = SUM ( escenarios[impacto_usd] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Escenarios
+		lineageTag: 566812ed-d2a3-42b3-9c7d-a040fa0ba9f1
+
+	measure 'Utilidad 2025 USD' = CALCULATE ( [Utilidad ABC USD], ALL ( dim_cliente ), ALL ( dim_producto ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Escenarios
+		lineageTag: d4f117ad-454c-4344-b55b-355f38e682eb
+
+	measure 'Utilidad potencial USD' = [Utilidad 2025 USD] + CALCULATE ( [Impacto escenarios USD], ALL ( escenarios ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Escenarios
+		lineageTag: 771a5328-224c-4e4b-9afc-20c902ccceb1
+
+	measure 'Valor utilidad' = "$" & FORMAT ( [Utilidad ABC USD] / 1000000, "0.00" ) & "M"
+		displayFolder: Textos
+		lineageTag: e696e87b-0741-4b5d-83a7-0be3ad8745ef
+
+	measure 'Valor complejidad' = "$" & FORMAT ( [Costo de la complejidad USD] / 1000000, "0.00" ) & "M"
+		displayFolder: Textos
+		lineageTag: 1157a12e-84e6-4459-bc8d-a14190c10890
+
+	measure 'Valor potencial' = "+$" & FORMAT ( CALCULATE ( [Impacto escenarios USD], ALL ( escenarios ) ) / 1000, "#,0" ) & "K"
+		displayFolder: Textos
+		lineageTag: 20646587-469a-4651-9157-c849a9f5f371
+
+	measure 'Valor utilidad 2025' = "$" & FORMAT ( [Utilidad 2025 USD] / 1000000, "0.00" ) & "M"
+		displayFolder: Textos
+		lineageTag: 1676e6a7-27e3-40cd-858a-9a765ab3ce01
+
+	measure 'Valor utilidad potencial' = "$" & FORMAT ( [Utilidad potencial USD] / 1000000, "0.00" ) & "M"
+		displayFolder: Textos
+		lineageTag: 7a24f5b6-abaa-4ad4-b9bc-0ce089dcc7f9
+
+	measure 'Texto utilidad' = FORMAT ( [Margen operativo ABC %], "0.0%" ) & " de margen sobre $" & FORMAT ( [Venta neta USD] / 1000000, "0.0" ) & "M"
+		displayFolder: Textos
+		lineageTag: 5d44ae76-0c18-4615-bb1c-3c949ad434f3
+
+	measure 'Texto productos' = "Pierden $" & FORMAT ( -[Pérdida en productos USD] / 1000, "#,0" ) & "K · antes: " & [Productos con pérdida tradicional]
+		displayFolder: Textos
+		lineageTag: e3fb3051-b335-4b2b-a300-c8d7478b8043
+
+	measure 'Texto clientes' = "Antes: " & [Clientes con pérdida tradicional] & " · SUP-01 era el 6.º"
+		displayFolder: Textos
+		lineageTag: 87038e2a-f163-47e3-913a-d5dce4f5667a
+
+	measure 'Texto complejidad' = FORMAT ( DIVIDE ( [Costo de la complejidad USD], [Gastos indirectos USD] ), "0%" ) & " del gasto indirecto"
+		displayFolder: Textos
+		lineageTag: 69079d77-8f35-4aa1-8b51-9551326dcf79
+
+	measure 'Texto potencial' = "+" & FORMAT ( DIVIDE ( CALCULATE ( [Impacto escenarios USD], ALL ( escenarios ) ), [Utilidad 2025 USD] ), "0%" ) & " sobre la utilidad 2025"
+		displayFolder: Textos
+		lineageTag: d337e45f-1819-4177-a2f3-dc8d48dbe6b3
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 1a6c8bcd-5062-481a-a281-68f1bef5365a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Columna]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Columna", BLANK () )
+
+	annotation PBI_Id = _Medidas

@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["RutaDatos","dim_producto","dim_cliente","dim_actividad","fact_ventas","fact_actividad_producto","fact_actividad_cliente","fact_costo_producto","fact_pedidos","fact_cuenta_actividad","escenarios"]
+
+ref table dim_producto
+ref table dim_cliente
+ref table dim_actividad
+ref table fact_ventas
+ref table fact_actividad_producto
+ref table fact_actividad_cliente
+ref table fact_costo_producto
+ref table fact_pedidos
+ref table fact_cuenta_actividad
+ref table escenarios
+ref table _Medidas
+
